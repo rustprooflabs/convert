@@ -1,5 +1,5 @@
 # Debian trixie provides PGDG development packages for PostgreSQL 15 through 19.
-FROM postgis/postgis:17-3.6
+FROM --platform=linux/amd64 postgis/postgis:19-3.7
 
 LABEL maintainer="Convert Project - https://github.com/rustprooflabs/convert"
 
@@ -20,6 +20,7 @@ RUN sh /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
 RUN apt-get update && apt-get upgrade -y --fix-missing
 RUN apt-get install -y --fix-missing \
         clang llvm libclang-dev libz-dev strace pkg-config \
+        libicu-dev \
         libxml2 libxml2-dev libreadline8 libreadline-dev \
         flex bison libbison-dev build-essential \
         zlib1g-dev libxslt-dev libssl-dev libxml2-utils xsltproc libgss-dev \
